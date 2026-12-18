@@ -12,7 +12,7 @@ import service.AuthService
 import java.util.UUID
 
 class AuthServiceTest {
-    private val dbHelper = DatabaseHelper()
+    private val dbHelper = DatabaseHelper("jdbc:sqlite:build/test-auth-${UUID.randomUUID()}.db")
     private val studentRepository = StudentRepository(dbHelper)
     private val administratorRepository = AdministratorRepository(dbHelper)
     private val authService = AuthService(studentRepository, administratorRepository)

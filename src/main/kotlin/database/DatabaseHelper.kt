@@ -3,9 +3,7 @@ package database
 import java.sql.Connection
 import java.sql.DriverManager
 
-class DatabaseHelper {
-
-    private val databaseUrl = "jdbc:sqlite:campus_community.db"
+class DatabaseHelper(private val databaseUrl: String = "jdbc:sqlite:campus_community.db") {
 
     fun getConnection(): Connection {
         return DriverManager.getConnection(databaseUrl)

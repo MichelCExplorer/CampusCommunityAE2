@@ -13,7 +13,7 @@ import java.time.LocalTime
 import java.util.UUID
 
 class EventServiceTest {
-    private val dbHelper = DatabaseHelper()
+    private val dbHelper = DatabaseHelper("jdbc:sqlite:build/test-events-${UUID.randomUUID()}.db")
     private val eventRepository = EventRepository(dbHelper)
     private val eventService = EventService(eventRepository)
 

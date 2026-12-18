@@ -9,7 +9,7 @@ import service.StudentService
 import java.util.UUID
 
 class StudentServiceTest {
-    private val dbHelper = DatabaseHelper()
+    private val dbHelper = DatabaseHelper("jdbc:sqlite:build/test-students-${UUID.randomUUID()}.db")
     private val studentRepository = StudentRepository(dbHelper)
     private val studentService = StudentService(studentRepository)
 

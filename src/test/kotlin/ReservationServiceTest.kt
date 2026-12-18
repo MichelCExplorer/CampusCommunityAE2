@@ -19,7 +19,7 @@ import java.time.LocalTime
 import java.util.UUID
 
 class ReservationServiceTest {
-    private val dbHelper = DatabaseHelper()
+    private val dbHelper = DatabaseHelper("jdbc:sqlite:build/test-reservations-${UUID.randomUUID()}.db")
 
     private val studentRepository = StudentRepository(dbHelper)
     private val eventRepository = EventRepository(dbHelper)
